@@ -1,0 +1,121 @@
+# psalm-ledgr .gitignore
+# started this like 3 years ago and keep adding to it every time something embarrassing happens
+# last incident: Pastor Dave's Costco runs ended up in the quarterly report. never again.
+
+# === OS nonsense ===
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+desktop.ini
+
+# === Editor / IDE ===
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.project
+.classpath
+
+# === Environment secrets ===
+# TODO: enforce this in CI, Rodrigo keeps committing .env files
+.env
+.env.*
+!.env.example
+*.env
+local.env
+prod.env
+staging.env
+
+# === Node (if we ever fix the frontend, lol) ===
+node_modules/
+npm-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+
+# === Python ===
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.Python
+venv/
+.venv/
+env/
+*.egg-info/
+dist/
+build/
+.pytest_cache/
+
+# === QuickBooks OAuth tokens — DO NOT COMMIT THESE
+# серьёзно, не коммить это
+qb_token*.json
+qb_oauth*.json
+quickbooks_token*
+quickbooks_refresh*
+.qb_credentials
+oauth_cache/
+tokens/
+
+# === Audit exports ===
+# these go to the auditors directly, not through git, obviously
+# (yes I had to explain this to someone. yes it was painful)
+audit_export_*.csv
+audit_export_*.xlsx
+audit_*.zip
+/exports/
+/audit_logs/
+irs_*
+form990_draft*
+form_990_*
+
+# === Pastor Dave's expenses ===
+# see JIRA-1142, this was a whole thing
+# 개인 지출 파일은 절대 커밋하지 마세요
+pastor_dave_*
+pdave_*
+*_personal_expenses*
+*_personal_*.csv
+dave_receipts/
+receipts_personal/
+*_reimbursement_personal*
+
+# === Love offering / discretionary fund stuff ===
+# the IRS does not consider "God told me" a valid deduction category
+# (I asked. they said no.)
+love_offering_*.csv
+discretionary_*.xlsx
+*_love_offering*
+pastoral_discretionary/
+
+# === General CSVs that probably shouldn't be here ===
+# TODO ask Fatima which of these are actually safe to commit
+*_private.csv
+*_confidential.csv
+*_draft.csv
+member_giving_*.csv
+donor_*.csv
+/raw_data/
+
+# === Logs ===
+*.log
+logs/
+*.log.*
+
+# === Backups / temp ===
+*.bak
+*.tmp
+*.temp
+*.orig
+*_backup*
+*_old*
+# 왜 이게 여기있어 -- found a .bak from 2021 in prod once. not doing that again
+
+# === Local config overrides ===
+config.local.*
+settings.local.*
+local_config/
